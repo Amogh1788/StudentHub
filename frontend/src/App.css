@@ -985,3 +985,1009 @@ td {
   font-family: inherit;
   cursor: pointer;
 }
+
+/* STUDENTS TOOLBAR */
+
+.students-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.students-toolbar .search-box {
+    min-width: 280px;
+}
+
+.toolbar-dropdown {
+    position: relative;
+}
+
+.toolbar-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    background: white;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s ease;
+    white-space: nowrap;
+}
+
+.toolbar-btn:hover {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+}
+
+.filter-count {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: #2563eb;
+    color: white;
+    font-size: 11px;
+}
+
+.export-btn {
+    background: #2563eb;
+    color: white;
+    border-color: #2563eb;
+}
+
+.export-btn:hover {
+    background: #1d4ed8;
+    color: white;
+}
+
+.reset-btn {
+    color: #64748b;
+}
+
+/* FILTER POPOVER */
+
+.filter-popover,
+.export-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    z-index: 100;
+    width: 280px;
+    padding: 18px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.10);
+}
+
+.popover-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.popover-header h3 {
+    margin: 0;
+    font-size: 15px;
+    color: #1e293b;
+}
+
+.popover-close {
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.filter-group {
+    margin-bottom: 16px;
+}
+
+.filter-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.filter-group select,
+.age-inputs input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    outline: none;
+    background: #fff;
+    color: #334155;
+    font-size: 13px;
+}
+
+.filter-group select:focus,
+.age-inputs input:focus {
+    border-color: #2563eb;
+}
+
+.age-inputs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.age-inputs input {
+    min-width: 0;
+}
+
+.age-inputs span {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.filter-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.filter-actions button {
+    flex: 1;
+    padding: 9px;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    background: white;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.filter-actions .apply-filter-btn {
+    background: #2563eb;
+    color: white;
+    border-color: #2563eb;
+}
+
+/* EXPORT DROPDOWN */
+
+.export-menu {
+    width: 190px;
+    padding: 7px;
+}
+
+.export-menu button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 11px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: #64748b;
+    font-size: 13px;
+    text-align: left;
+}
+
+.export-menu button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+/* RESPONSIVE TOOLBAR */
+
+@media (max-width: 1100px) {
+    .section-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .students-toolbar {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .students-toolbar .search-box {
+        flex: 1;
+        min-width: 220px;
+    }
+}
+
+@media (max-width: 600px) {
+    .students-toolbar {
+        align-items: stretch;
+    }
+
+    .students-toolbar .search-box {
+        width: 100%;
+    }
+
+    .toolbar-btn {
+        flex: 1;
+    }
+}
+
+/* Reset Button States */
+
+.reset-btn:disabled {
+    color: #b8c0cc;
+    background: #f8fafc;
+    border-color: #e2e8f0;
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+.reset-btn:disabled:hover {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+}
+
+.reset-btn:not(:disabled) {
+    color: #334155;
+    background: white;
+    cursor: pointer;
+}
+
+.reset-btn:not(:disabled):hover {
+    background: #f1f5f9;
+}
+
+.reset-btn:disabled {
+    color: #b8c0cc;
+    background: #f8fafc;
+    border-color: #e2e8f0;
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+.reset-btn:disabled:hover {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+}
+
+.reset-btn:not(:disabled) {
+    color: #334155;
+    background: white;
+    cursor: pointer;
+}
+
+.reset-btn:not(:disabled):hover {
+    background: #f1f5f9;
+}
+
+/* LOGOUT BUTTON */
+
+.logout-button {
+    color: #dc2626;
+    border-color: #fecaca;
+    background: #fff;
+}
+
+.logout-button:hover {
+    background: #fef2f2;
+    border-color: #fca5a5;
+    color: #b91c1c;
+}
+
+/* LOGOUT CONFIRMATION MODAL */
+
+.logout-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.logout-modal {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    padding: 35px;
+    background: white;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    animation: logoutModalIn 0.2s ease;
+}
+
+@keyframes logoutModalIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.logout-modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    cursor: pointer;
+}
+
+.logout-modal-close:hover {
+    color: #334155;
+}
+
+.logout-warning-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #fff7ed;
+    color: #ea580c;
+}
+
+.logout-modal h2 {
+    margin-bottom: 12px;
+    color: #1e293b;
+    font-size: 22px;
+}
+
+.logout-modal p {
+    margin-bottom: 25px;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.logout-modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.logout-modal-actions button {
+    flex: 1;
+    padding: 11px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.logout-no-btn {
+    background: white;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+}
+
+.logout-no-btn:hover {
+    background: #f1f5f9;
+}
+
+.logout-yes-btn {
+    background: #dc2626;
+    border: 1px solid #dc2626;
+    color: white;
+}
+
+.logout-yes-btn:hover {
+    background: #b91c1c;
+}
+
+/* ADMINISTRATOR PROFILE BUTTON */
+
+.sidebar-footer {
+    background: transparent;
+}
+
+.admin-profile-button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 8px;
+    margin: 0;
+
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+
+    color: inherit;
+    font: inherit;
+    text-align: left;
+
+    cursor: pointer;
+    appearance: none;
+    box-shadow: none;
+
+    transition: background-color 0.2s ease;
+}
+
+.admin-profile-button:hover {
+    background: #f1f5f9;
+}
+
+.admin-profile-button:focus {
+    outline: none;
+}
+
+.admin-profile-button:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+.admin-profile-button .admin-info {
+    flex: 1;
+    min-width: 0;
+}
+
+/* =================================
+   STUDENTHUB LOGIN PAGE
+================================= */
+
+.login-page {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    background: #eef2f9;
+}
+
+/* Login Card */
+
+.login-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 40px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    box-shadow: 0 15px 45px rgba(15, 23, 42, 0.08);
+}
+
+/* Branding */
+
+.login-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 38px;
+}
+
+.login-logo {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #2563eb;
+    color: white;
+    border-radius: 13px;
+}
+
+.login-brand h1 {
+    margin: 0;
+    color: #172033;
+    font-size: 23px;
+    font-weight: 750;
+}
+
+.login-brand span {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/* Heading */
+
+.login-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-shield {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.login-heading h2 {
+    margin: 0 0 9px;
+    color: #172033;
+    font-size: 25px;
+}
+
+.login-heading p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+/* Form */
+
+.login-form-group {
+    margin-bottom: 20px;
+}
+
+.login-form-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.login-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 0 13px;
+    height: 48px;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    color: #94a3b8;
+    transition: 0.2s ease;
+}
+
+.login-input-wrapper:focus-within {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.09);
+}
+
+.login-input-wrapper input {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #1e293b;
+    font-size: 13px;
+}
+
+.login-input-wrapper input::placeholder {
+    color: #a0aaba;
+}
+
+.password-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    cursor: pointer;
+}
+
+/* Remember Me */
+
+.login-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 3px 0 23px;
+}
+
+.remember-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #64748b;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.remember-option input {
+    width: 15px;
+    height: 15px;
+    accent-color: #2563eb;
+    cursor: pointer;
+}
+
+/* Message */
+
+.login-message {
+    margin-bottom: 16px;
+    padding: 10px 12px;
+    border-radius: 7px;
+    background: #fff7ed;
+    color: #c2410c;
+    font-size: 12px;
+}
+
+/* Login Button */
+
+.login-submit-btn {
+    width: 100%;
+    height: 49px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: none;
+    border-radius: 9px;
+    background: #2563eb;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.login-submit-btn:hover {
+    background: #1d4ed8;
+}
+
+/* Footer */
+
+.login-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 27px;
+    padding-top: 20px;
+    border-top: 1px solid #f1f5f9;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.login-copyright {
+    margin-top: 22px;
+    color: #94a3b8;
+    font-size: 11px;
+    text-align: center;
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+    .login-card {
+        padding: 28px 22px;
+    }
+
+    .login-heading h2 {
+        font-size: 22px;
+    }
+}
+
+.login-submit-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* AUTHENTICATION LOADING SCREEN */
+
+.auth-loading {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #eef2f9;
+}
+
+.auth-loading h2 {
+    color: #2563eb;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.auth-loading p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.logout-yes-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* COURSE ENROLLMENT COUNT */
+
+.course-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 7px;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.dark-mode .course-count {
+    background: rgba(37, 99, 235, 0.15);
+    color: #60a5fa;
+}
+
+/* COURSE GROUPING */
+
+.course-group-start td {
+    border-top: 1px solid #e2e8f0;
+}
+
+.course-group-start td[rowspan] {
+    vertical-align: middle;
+}
+
+.course-count {
+    justify-content: center;
+    min-width: 45px;
+}
+
+/* COURSES TABLE BORDERS */
+
+.courses-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #cbd5e1;
+}
+
+/* Column Headers */
+.courses-table th {
+    border-bottom: 2px solid #cbd5e1;
+    border-right: 1px solid #dbe2ea;
+    padding: 15px 12px;
+}
+
+/* Table Cells */
+.courses-table td {
+    border-bottom: 1px solid #d5dde7;
+    border-right: 1px solid #e2e8f0;
+    padding: 15px 12px;
+}
+
+/* Remove Last Column Border */
+.courses-table th:last-child,
+.courses-table td:last-child {
+    border-right: none;
+}
+
+/* Separate Course Groups */
+.courses-table .course-group-start td {
+    border-top: 2px solid #cbd5e1;
+}
+
+/* Merged Course Cells */
+.courses-table td[rowspan] {
+    vertical-align: middle;
+    background: #f8fafc;
+    border-right: 1px solid #cbd5e1;
+}
+
+/* Dark Mode */
+.dark-mode .courses-table {
+    border-color: #334155;
+}
+
+.dark-mode .courses-table th {
+    border-color: #475569;
+}
+
+.dark-mode .courses-table td {
+    border-color: #334155;
+}
+
+.dark-mode .courses-table .course-group-start td {
+    border-top-color: #475569;
+}
+
+.dark-mode .courses-table td[rowspan] {
+    background: #1e293b;
+    border-right-color: #475569;
+}
+
+/* ROUNDED COURSES TABLE */
+
+.courses-table-container {
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.courses-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: none;
+    border-radius: 12px;
+}
+
+/* Remove outer table borders */
+.courses-table th:first-child,
+.courses-table td:first-child {
+    border-left: none;
+}
+
+.courses-table th:last-child,
+.courses-table td:last-child {
+    border-right: none;
+}
+
+.courses-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Dark Mode */
+.dark-mode .courses-table-container {
+    border-color: #475569;
+}
+
+/* ROUNDED STUDENTS TABLE */
+
+.students-table-container {
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.students-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: none;
+    border-radius: 12px;
+}
+
+/* Remove unnecessary outer borders */
+
+.students-table th:first-child,
+.students-table td:first-child {
+    border-left: none;
+}
+
+.students-table th:last-child,
+.students-table td:last-child {
+    border-right: none;
+}
+
+.students-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Dark Mode */
+
+.dark-mode .students-table-container {
+    border-color: #475569;
+}
+
+/* STUDENTS TABLE GRID BORDERS */
+
+.students-table-container {
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.students-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: none;
+}
+
+/* Horizontal and Vertical Borders */
+
+.students-table th,
+.students-table td {
+    border-right: 1px solid #d5dde7;
+    border-bottom: 1px solid #d5dde7;
+}
+
+/* Header Separator */
+
+.students-table th {
+    border-bottom: 2px solid #cbd5e1;
+}
+
+/* Remove Last Column's Right Border */
+
+.students-table th:last-child,
+.students-table td:last-child {
+    border-right: none;
+}
+
+/* Remove Last Row's Bottom Border */
+
+.students-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Dark Mode */
+
+.dark-mode .students-table-container {
+    border-color: #475569;
+}
+
+.dark-mode .students-table th,
+.dark-mode .students-table td {
+    border-color: #475569;
+}
+
+/* COURSE DROPDOWN */
+
+.course-select {
+    width: 100%;
+    height: 52px;
+    padding: 0 42px 0 15px;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+
+    background-color: #ffffff;
+    color: #334155;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    outline: none;
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.course-select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.09);
+}
+
+.course-select:disabled {
+    background-color: #f8fafc;
+    color: #94a3b8;
+    cursor: not-allowed;
+}
+
+.course-select option {
+    padding: 10px;
+    background: #ffffff;
+    color: #334155;
+}
+
+/* DARK MODE */
+
+.dark-mode .course-select {
+    background-color: #1e293b;
+    border-color: #475569;
+    color: #e2e8f0;
+}
+
+.dark-mode .course-select option {
+    background-color: #1e293b;
+    color: #e2e8f0;
+}
+
+.dark-mode .course-select:disabled {
+    background-color: #334155;
+    color: #94a3b8;
+}

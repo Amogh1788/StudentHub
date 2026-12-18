@@ -1,6 +1,11 @@
 const express = require('express');
 const router = express.Router();
+
 const pool = require('../db');
+const authenticateAdmin = require('../middleware/authMiddleware');
+
+// Protect ALL Student CRUD endpoints
+router.use(authenticateAdmin);
 
 // CREATE Student
 router.post('/', async (req, res) => {
@@ -23,12 +28,12 @@ router.post('/', async (req, res) => {
     }
 });
 
-module.exports = router;
-
 // READ All Students
 router.get('/', async (req, res) => {
     try {
-        const result = await pool.query('SELECT * FROM students ORDER BY id ASC');
+        const result = await pool.query(
+            'SELECT * FROM students ORDER BY id ASC'
+        );
 
         res.status(200).json({
             message: 'Students fetched successfully!',
@@ -95,3 +100,5 @@ router.delete('/:id', async (req, res) => {
         res.status(500).json({ error: 'Failed to delete student' });
     }
 });
+
+module.exports = router;

@@ -73,13 +73,23 @@ function Sidebar({ activePage, onNavigate }) {
       </div>
 
       <div className="sidebar-footer">
-        <div className="admin-avatar">A</div>
-        <div className="admin-info">
-          <h4>Administrator</h4>
-          <span>System Admin</span>
-        </div>
-        <ChevronRight size={18} />
-      </div>
+  <button
+    className="admin-profile-button"
+    type="button"
+    onClick={() => onNavigate('Settings')}
+    title="Open Administrator Settings"
+    aria-label="Open Administrator Settings"
+  >
+    <div className="admin-avatar">A</div>
+
+    <div className="admin-info">
+      <h4>Administrator</h4>
+      <span>System Admin</span>
+    </div>
+
+    <ChevronRight size={18} />
+  </button>
+</div>
 
     </aside>
   );

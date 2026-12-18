@@ -1,6 +1,10 @@
-import { User, Info, Moon, Sun } from 'lucide-react';
+import { User, Info, Moon, Sun, LogOut, X, AlertTriangle } from 'lucide-react';
+import { useState } from 'react';
 
-function Settings({ darkMode, setDarkMode }) {
+function Settings({ darkMode, setDarkMode, onNavigate, onLogout }) {
+  const [showLogoutModal, setShowLogoutModal] = useState(false);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
+const [logoutError, setLogoutError] = useState('');
   return (
     <main className="dashboard">
 
@@ -74,9 +78,107 @@ function Settings({ darkMode, setDarkMode }) {
             <span>Version 1.0.0</span>
           </div>
         </div>
+        <div className="settings-item">
+  <div className="settings-icon">
+    <LogOut size={21} />
+  </div>
 
+  <div className="settings-info">
+    <h3>Log Out</h3>
+    <p>Securely log out of your administrator account.</p>
+    <span>End your current session.</span>
+  </div>
+
+  <button
+  className="theme-toggle logout-button"
+  type="button"
+  onClick={() => setShowLogoutModal(true)}
+>
+  <LogOut size={18} />
+  Log Out
+</button>
+</div>
       </section>
+    
+    {showLogoutModal && (
+  <div
+    className="logout-modal-overlay"
+    onClick={() => setShowLogoutModal(false)}
+  >
+    <div
+      className="logout-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="logout-modal-title"
+      onClick={(e) => e.stopPropagation()}
+    >
 
+      {/* Close Button */}
+      <button
+        className="logout-modal-close"
+        onClick={() => setShowLogoutModal(false)}
+        aria-label="Close"
+      >
+        <X size={21} />
+      </button>
+
+      {/* Warning Icon */}
+      <div className="logout-warning-icon">
+        <AlertTriangle size={30} />
+      </div>
+
+      {/* Modal Content */}
+      <h2 id="logout-modal-title">
+        Are you sure?
+      </h2>
+
+      <p>
+        Are you sure you want to log out of your StudentHub
+        administrator account?
+      </p>
+      {logoutError && (
+  <div className="login-message">
+    {logoutError}
+  </div>
+)}
+      {/* Modal Actions */}
+      <div className="logout-modal-actions">
+
+        <button
+          className="logout-no-btn"
+          onClick={() => setShowLogoutModal(false)}
+        >
+          No
+        </button>
+
+        <button
+  className="logout-yes-btn"
+  disabled={isLoggingOut}
+  onClick={async () => {
+    try {
+      setIsLoggingOut(true);
+      setLogoutError('');
+
+      await onLogout();
+
+    } catch (error) {
+      setLogoutError(
+        error.response?.data?.message ||
+        'Unable to log out. Please try again.'
+      );
+    } finally {
+      setIsLoggingOut(false);
+    }
+  }}
+>
+  {isLoggingOut ? 'Logging Out...' : 'Yes, Log Out'}
+</button>
+
+      </div>
+
+    </div>
+  </div>
+)}
     </main>
   );
 }
