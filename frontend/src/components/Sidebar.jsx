@@ -19,8 +19,8 @@ function Sidebar({ activePage, onNavigate }) {
 
       <div className="sidebar-logo">
         <div className="logo-icon">
-          <GraduationCap size={24} />
-        </div>
+  <img src="/studenthub-icon.svg" alt="StudentHub" />
+</div>
         <div>
           <h2>StudentHub</h2>
           <span>Management Portal</span>

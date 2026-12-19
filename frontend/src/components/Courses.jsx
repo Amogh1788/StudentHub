@@ -10,22 +10,29 @@ import {
   Download,
   FileText,
   FileSpreadsheet,
-  Plus
+  Plus,
+  Pencil
 } from 'lucide-react';
 
-import AddCourseModal from './AddCourseModal';
 import * as XLSX from 'xlsx';
 import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
 
 import API from '../services/api';
 
+import AddCourseModal from './AddCourseModal';
+import CourseManagementModal from './CourseManagementModal';
+
+
 function Courses({ onNavigate }) {
 
   const [courses, setCourses] = useState([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [loading, setLoading] = useState(true);
+
+  // Modal states
   const [showAddCourseModal, setShowAddCourseModal] = useState(false);
+  const [selectedCourseForManagement, setSelectedCourseForManagement] = useState(null);
 
   // Filter states
   const [showFilterMenu, setShowFilterMenu] = useState(false);
@@ -56,7 +63,9 @@ function Courses({ onNavigate }) {
     fetchCourses();
   }, []);
 
-  // Group students under their respective courses
+
+  // GROUP STUDENTS BY COURSE
+
   const groupedCourses = Object.values(
     courses.reduce((acc, row) => {
 
@@ -83,7 +92,9 @@ function Courses({ onNavigate }) {
     }, {})
   );
 
+
   // SEARCH AND FILTERING
+
   const filteredCourses = groupedCourses
     .map((course) => {
 
@@ -94,7 +105,7 @@ function Courses({ onNavigate }) {
         .toLowerCase()
         .includes(search);
 
-      // Filter students based on age
+      // Filter students by age
       const ageFilteredStudents = course.students.filter((student) => {
 
         const age = Number(student.age);
@@ -131,17 +142,17 @@ function Courses({ onNavigate }) {
         matchesCourseSearch ||
         visibleStudents.length > 0;
 
-      // Course filter
-      const matchesCourse =
+      // Filter by selected course
+      const matchesSelectedCourse =
         selectedCourse === 'All Courses' ||
         course.name === selectedCourse;
 
-      // Minimum enrollment filter
+      // Filter by minimum enrollment
       const matchesEnrollment =
         minEnrolled === '' ||
         course.count >= Number(minEnrolled);
 
-      // Age filter
+      // Filter by age
       const hasAgeFilter =
         minAge !== '' || maxAge !== '';
 
@@ -155,7 +166,7 @@ function Courses({ onNavigate }) {
 
         shouldDisplay:
           matchesSearch &&
-          matchesCourse &&
+          matchesSelectedCourse &&
           matchesEnrollment &&
           matchesAge
       };
@@ -165,6 +176,7 @@ function Courses({ onNavigate }) {
 
 
   // RESET FILTERS
+
   const resetFilters = () => {
     setSearchTerm('');
     setSelectedCourse('All Courses');
@@ -173,7 +185,6 @@ function Courses({ onNavigate }) {
     setMinEnrolled('');
   };
 
-  // Active filter count
   const activeFilterCount = [
     selectedCourse !== 'All Courses',
     minAge !== '',
@@ -181,14 +192,12 @@ function Courses({ onNavigate }) {
     minEnrolled !== ''
   ].filter(Boolean).length;
 
-  // Check active search or filters
   const hasActiveCriteria =
     searchTerm.trim() !== '' || activeFilterCount > 0;
 
 
   // EXPORT HELPERS
 
-  // Prepare currently visible records
   const getExportRows = () => {
 
     return filteredCourses.flatMap((course) => {
@@ -211,7 +220,7 @@ function Courses({ onNavigate }) {
 
   };
 
-  // Generate filename date
+
   const getExportDate = () => {
 
     const today = new Date();
@@ -222,6 +231,7 @@ function Courses({ onNavigate }) {
 
 
   // CSV EXPORT
+
   const handleExportCSV = () => {
 
     const rows = getExportRows();
@@ -283,6 +293,7 @@ function Courses({ onNavigate }) {
 
 
   // EXCEL EXPORT
+
   const handleExportExcel = () => {
 
     const rows = getExportRows();
@@ -292,10 +303,8 @@ function Courses({ onNavigate }) {
       return;
     }
 
-    // Create worksheet
     const worksheet = XLSX.utils.json_to_sheet(rows);
 
-    // Set column widths
     worksheet['!cols'] = [
       { wch: 30 },
       { wch: 20 },
@@ -304,22 +313,18 @@ function Courses({ onNavigate }) {
       { wch: 10 }
     ];
 
-    // Add automatic column filters
     worksheet['!autofilter'] = {
       ref: worksheet['!ref']
     };
 
-    // Create workbook
     const workbook = XLSX.utils.book_new();
 
-    // Add worksheet
     XLSX.utils.book_append_sheet(
       workbook,
       worksheet,
       'Course Records'
     );
 
-    // Download Excel
     XLSX.writeFile(
       workbook,
       `StudentHub_Courses_${getExportDate()}.xlsx`
@@ -329,6 +334,7 @@ function Courses({ onNavigate }) {
 
 
   // PDF EXPORT
+
   const handleExportPDF = () => {
 
     const rows = getExportRows();
@@ -338,24 +344,20 @@ function Courses({ onNavigate }) {
       return;
     }
 
-    // Create PDF document
     const doc = new jsPDF({
       orientation: 'landscape',
       unit: 'mm',
       format: 'a4'
     });
 
-    // Report title
     doc.setFontSize(20);
     doc.setTextColor(37, 99, 235);
     doc.text('StudentHub', 14, 18);
 
-    // Report subtitle
     doc.setFontSize(12);
     doc.setTextColor(40, 40, 40);
     doc.text('Course Records Report', 14, 27);
 
-    // Report information
     doc.setFontSize(9);
     doc.setTextColor(100, 100, 100);
 
@@ -381,7 +383,6 @@ function Courses({ onNavigate }) {
       47
     );
 
-    // Table headers
     const headers = [
       'Course Name',
       'Students Enrolled',
@@ -390,12 +391,10 @@ function Courses({ onNavigate }) {
       'Age'
     ];
 
-    // Prepare table rows
     const tableRows = rows.map((row) =>
       headers.map((header) => row[header])
     );
 
-    // Generate PDF table
     autoTable(doc, {
 
       head: [headers],
@@ -427,7 +426,6 @@ function Courses({ onNavigate }) {
 
     });
 
-    // Download PDF
     doc.save(
       `StudentHub_Courses_${getExportDate()}.pdf`
     );
@@ -436,6 +434,7 @@ function Courses({ onNavigate }) {
 
 
   // DISPLAY PAGE
+
   return (
 
     <main className="dashboard">
@@ -468,25 +467,25 @@ function Courses({ onNavigate }) {
 
       <section className="welcome-section">
 
-  <div>
-    <p className="welcome-label">COURSE MANAGEMENT</p>
+        <div>
+          <p className="welcome-label">COURSE MANAGEMENT</p>
 
-    <h1>All Courses</h1>
+          <h1>All Courses</h1>
 
-    <p>
-      Manage courses and monitor enrolled students.
-    </p>
-  </div>
+          <p>
+            Manage courses and monitor enrolled students.
+          </p>
+        </div>
 
-  <button
-    className="add-student-btn"
-    onClick={() => setShowAddCourseModal(true)}
-  >
-    <Plus size={18} />
-    Add Course
-  </button>
+        <button
+          className="add-student-btn"
+          onClick={() => setShowAddCourseModal(true)}
+        >
+          <Plus size={18} />
+          Add Course
+        </button>
 
-</section>
+      </section>
 
 
       {/* COURSE RECORDS */}
@@ -496,17 +495,15 @@ function Courses({ onNavigate }) {
         <div className="section-header">
 
           <div>
-
             <h2>Course Records</h2>
 
             <p>
               View courses and their enrolled students.
             </p>
-
           </div>
 
 
-          {/* SEARCH, FILTER AND EXPORT TOOLBAR */}
+          {/* SEARCH, FILTER AND EXPORT */}
 
           <div className="students-toolbar">
 
@@ -559,7 +556,6 @@ function Courses({ onNavigate }) {
 
                 <div className="filter-popover">
 
-
                   <div className="popover-header">
 
                     <h3>Filter Courses</h3>
@@ -574,7 +570,7 @@ function Courses({ onNavigate }) {
                   </div>
 
 
-                  {/* COURSE NAME FILTER */}
+                  {/* COURSE NAME */}
 
                   <div className="filter-group">
 
@@ -582,9 +578,7 @@ function Courses({ onNavigate }) {
 
                     <select
                       value={selectedCourse}
-                      onChange={(e) =>
-                        setSelectedCourse(e.target.value)
-                      }
+                      onChange={(e) => setSelectedCourse(e.target.value)}
                     >
 
                       <option value="All Courses">
@@ -607,7 +601,7 @@ function Courses({ onNavigate }) {
                   </div>
 
 
-                  {/* AGE FILTER */}
+                  {/* AGE RANGE */}
 
                   <div className="filter-group">
 
@@ -638,7 +632,7 @@ function Courses({ onNavigate }) {
                   </div>
 
 
-                  {/* ENROLLMENT FILTER */}
+                  {/* MINIMUM ENROLLMENT */}
 
                   <div className="filter-group">
 
@@ -651,9 +645,7 @@ function Courses({ onNavigate }) {
                         placeholder="Minimum students"
                         min="0"
                         value={minEnrolled}
-                        onChange={(e) =>
-                          setMinEnrolled(e.target.value)
-                        }
+                        onChange={(e) => setMinEnrolled(e.target.value)}
                       />
 
                     </div>
@@ -677,7 +669,6 @@ function Courses({ onNavigate }) {
                     </button>
 
                   </div>
-
 
                 </div>
 
@@ -712,24 +703,15 @@ function Courses({ onNavigate }) {
 
                 <div className="export-menu">
 
-
-                  {/* CSV */}
-
                   <button
                     onClick={() => {
                       handleExportCSV();
                       setShowExportMenu(false);
                     }}
                   >
-
                     <FileText size={17} />
-
                     <span>Export as CSV</span>
-
                   </button>
-
-
-                  {/* EXCEL */}
 
                   <button
                     onClick={() => {
@@ -737,15 +719,9 @@ function Courses({ onNavigate }) {
                       setShowExportMenu(false);
                     }}
                   >
-
                     <FileSpreadsheet size={17} />
-
                     <span>Export as Excel</span>
-
                   </button>
-
-
-                  {/* PDF */}
 
                   <button
                     onClick={() => {
@@ -753,13 +729,9 @@ function Courses({ onNavigate }) {
                       setShowExportMenu(false);
                     }}
                   >
-
                     <FileText size={17} />
-
                     <span>Export as PDF</span>
-
                   </button>
-
 
                 </div>
 
@@ -778,11 +750,9 @@ function Courses({ onNavigate }) {
             >
 
               <RotateCcw size={16} />
-
               Reset
 
             </button>
-
 
           </div>
 
@@ -798,6 +768,7 @@ function Courses({ onNavigate }) {
             <thead>
 
               <tr>
+                <th>ACTION</th>
                 <th>COURSE NAME</th>
                 <th>STUDENTS ENROLLED</th>
                 <th>STUDENT</th>
@@ -813,13 +784,13 @@ function Courses({ onNavigate }) {
               {loading ? (
 
                 <tr>
-                  <td colSpan="5">Loading courses...</td>
+                  <td colSpan="6">Loading courses...</td>
                 </tr>
 
               ) : filteredCourses.length === 0 ? (
 
                 <tr>
-                  <td colSpan="5">No courses found.</td>
+                  <td colSpan="6">No courses found.</td>
                 </tr>
 
               ) : (
@@ -839,10 +810,33 @@ function Courses({ onNavigate }) {
                       }
                     >
 
-                      {/* COURSE NAME AND COUNT */}
+                      {/* COURSE ACTION */}
 
                       {index === 0 && (
+
                         <>
+
+                          <td
+                            rowSpan={displayStudents.length}
+                            className="course-action-cell"
+                          >
+
+                            <button
+                              type="button"
+                              className="course-action-btn"
+                              title={`Manage ${course.name}`}
+                              aria-label={`Manage ${course.name}`}
+                              onClick={() =>
+                                setSelectedCourseForManagement(course)
+                              }
+                            >
+                              <Pencil size={18} />
+                            </button>
+
+                          </td>
+
+
+                          {/* COURSE NAME */}
 
                           <td rowSpan={displayStudents.length}>
 
@@ -859,6 +853,8 @@ function Courses({ onNavigate }) {
                           </td>
 
 
+                          {/* ENROLLMENT COUNT */}
+
                           <td rowSpan={displayStudents.length}>
 
                             <span className="course-count">
@@ -872,6 +868,7 @@ function Courses({ onNavigate }) {
                           </td>
 
                         </>
+
                       )}
 
 
@@ -909,7 +906,6 @@ function Courses({ onNavigate }) {
                         {student?.age ?? '—'}
                       </td>
 
-
                     </tr>
 
                   ));
@@ -925,15 +921,50 @@ function Courses({ onNavigate }) {
         </div>
 
       </section>
-              {showAddCourseModal && (
-  <AddCourseModal
-    onClose={() => setShowAddCourseModal(false)}
-    onCourseAdded={() => {
-      setShowAddCourseModal(false);
-      fetchCourses();
-    }}
-  />
-)}
+
+
+      {/* ADD COURSE MODAL */}
+
+      {showAddCourseModal && (
+
+        <AddCourseModal
+
+          onClose={() => setShowAddCourseModal(false)}
+
+          onCourseAdded={() => {
+            setShowAddCourseModal(false);
+            fetchCourses();
+          }}
+
+        />
+
+      )}
+
+
+      {/* COURSE MANAGEMENT MODAL */}
+
+      {selectedCourseForManagement && (
+
+        <CourseManagementModal
+
+          course={selectedCourseForManagement}
+
+          onClose={() => setSelectedCourseForManagement(null)}
+
+          onCourseUpdated={() => {
+            setSelectedCourseForManagement(null);
+            fetchCourses();
+          }}
+
+          onCourseDeleted={() => {
+            setSelectedCourseForManagement(null);
+            fetchCourses();
+          }}
+
+        />
+
+      )}
+
     </main>
 
   );

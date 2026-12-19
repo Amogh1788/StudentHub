@@ -60,9 +60,9 @@ function Login({ onLogin }) {
         {/* Branding */}
 
         <div className="login-brand">
-          <div className="login-logo">
-            <GraduationCap size={30} />
-          </div>
+         <div className="login-logo">
+  <img src="/studenthub-icon.svg" alt="StudentHub" />
+</div>
 
           <div>
             <h1>StudentHub</h1>

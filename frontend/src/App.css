@@ -1991,3 +1991,794 @@ td {
     background-color: #334155;
     color: #94a3b8;
 }
+
+/* COURSE MANAGEMENT MODAL */
+
+.course-management-modal {
+    max-width: 520px;
+}
+
+/* Course Edit Input */
+
+.course-edit-input {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 48px;
+    padding: 0 13px;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    color: #94a3b8;
+    transition: 0.2s ease;
+}
+
+.course-edit-input:focus-within {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.09);
+}
+
+.course-edit-input input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #334155;
+    font-size: 14px;
+}
+
+/* Enrollment Information */
+
+.course-enrollment-info {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 15px;
+    margin: 20px 0;
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    border-radius: 10px;
+    color: #2563eb;
+}
+
+.course-enrollment-info h4 {
+    margin: 0 0 4px;
+    color: #1e293b;
+    font-size: 14px;
+}
+
+.course-enrollment-info p {
+    margin: 0;
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* Delete Section */
+
+.course-delete-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 17px;
+    border: 1px solid #fecaca;
+    background: #fffafa;
+    border-radius: 10px;
+}
+
+.course-delete-section h3 {
+    margin: 0 0 6px;
+    color: #b91c1c;
+    font-size: 14px;
+}
+
+.course-delete-section p {
+    margin: 0;
+    color: #78716c;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Delete Button */
+
+.course-delete-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 13px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background: #fff;
+    color: #dc2626;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.course-delete-btn:hover:not(:disabled) {
+    background: #fef2f2;
+}
+
+.course-delete-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* Delete Confirmation */
+
+.course-delete-confirm {
+    padding: 20px;
+    margin-top: 18px;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    background: #fffafa;
+    text-align: center;
+}
+
+.course-delete-warning {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.course-delete-confirm h3 {
+    margin: 0 0 8px;
+    color: #1e293b;
+    font-size: 17px;
+}
+
+.course-delete-confirm p {
+    margin: 0 0 18px;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.course-delete-confirm strong {
+    color: #334155;
+}
+
+.course-delete-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.course-confirm-delete-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 15px;
+    border: 1px solid #dc2626;
+    border-radius: 8px;
+    background: #dc2626;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.course-confirm-delete-btn:hover:not(:disabled) {
+    background: #b91c1c;
+}
+
+.course-confirm-delete-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Dark Mode */
+
+.dark-mode .course-edit-input {
+    background: #1e293b;
+    border-color: #475569;
+}
+
+.dark-mode .course-edit-input input {
+    color: #e2e8f0;
+}
+
+.dark-mode .course-enrollment-info {
+    background: rgba(37, 99, 235, 0.12);
+    border-color: #334155;
+}
+
+.dark-mode .course-enrollment-info h4 {
+    color: #e2e8f0;
+}
+
+.dark-mode .course-delete-section,
+.dark-mode .course-delete-confirm {
+    background: #1e293b;
+    border-color: #7f1d1d;
+}
+
+.dark-mode .course-delete-confirm h3 {
+    color: #f1f5f9;
+}
+
+.dark-mode .course-delete-confirm strong {
+    color: #f1f5f9;
+}
+
+.dark-mode .course-delete-btn {
+    background: #334155;
+}
+
+/* COURSE ACTION BUTTON */
+
+.course-action-cell {
+    text-align: center;
+    vertical-align: middle;
+    width: 65px;
+}
+
+.course-action-btn {
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    background: transparent;
+    color: #334155;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.course-action-btn:hover {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    color: #2563eb;
+}
+
+.dark-mode .course-action-btn {
+    color: #cbd5e1;
+}
+
+.dark-mode .course-action-btn:hover {
+    background: #1e3a8a;
+    border-color: #1d4ed8;
+    color: #93c5fd;
+}
+
+/* FIX COURSE EDIT INPUT DOUBLE BORDER */
+
+.course-management-modal .course-edit-input {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    height: 52px;
+    padding: 0 14px;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+
+    background: #ffffff;
+    color: #94a3b8;
+
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+}
+
+/* Remove unwanted inner input styling */
+
+.course-management-modal .course-edit-input > input {
+    flex: 1;
+    min-width: 0;
+
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+
+    border: none;
+    border-radius: 0;
+    outline: none;
+    box-shadow: none;
+
+    background: transparent;
+    color: #334155;
+    font-size: 14px;
+}
+
+/* Focus Effect */
+
+.course-management-modal .course-edit-input:focus-within {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.09);
+}
+
+.course-management-modal .course-edit-input > input:focus {
+    border: none;
+    outline: none;
+    box-shadow: none;
+}
+
+/* Icon */
+
+.course-management-modal .course-edit-input > svg {
+    flex-shrink: 0;
+}
+
+/* Dark Mode */
+
+.dark-mode .course-management-modal .course-edit-input {
+    background: #1e293b;
+    border-color: #475569;
+}
+
+.dark-mode .course-management-modal .course-edit-input > input {
+    color: #e2e8f0;
+}
+
+.dark-mode .course-management-modal .course-edit-input:focus-within {
+    border-color: #3b82f6;
+}
+
+/* COURSES TABLE - MATCH STUDENTS TABLE */
+
+.courses-table-container {
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.courses-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: none;
+    border-radius: 0;
+}
+
+/* Horizontal and Vertical Grid Lines */
+
+.courses-table th,
+.courses-table td {
+    border-right: 1px solid #d5dde7;
+    border-bottom: 1px solid #d5dde7;
+}
+
+/* Header Border */
+
+.courses-table th {
+    border-bottom: 2px solid #cbd5e1;
+}
+
+/* Course Group Separators */
+
+.courses-table .course-group-start td {
+    border-top: 1px solid #d5dde7;
+}
+
+/* Merged Cells */
+
+.courses-table td[rowspan] {
+    vertical-align: middle;
+    border-right: 1px solid #d5dde7;
+}
+
+/* Remove Last Column Border */
+
+.courses-table th:last-child,
+.courses-table td:last-child {
+    border-right: none;
+}
+
+/* Remove Last Row Border */
+
+.courses-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Dark Mode */
+
+.dark-mode .courses-table-container {
+    border-color: #475569;
+}
+
+.dark-mode .courses-table th,
+.dark-mode .courses-table td {
+    border-color: #334155;
+}
+
+.dark-mode .courses-table th {
+    border-bottom-color: #475569;
+}
+
+.dark-mode .courses-table .course-group-start td {
+    border-top-color: #334155;
+}
+
+/* ADMINISTRATOR PROFILE - DARK MODE */
+
+.dark-mode .sidebar-footer {
+    background: transparent;
+}
+
+.dark-mode .admin-profile-button {
+    background: transparent;
+    color: #e2e8f0;
+}
+
+.dark-mode .admin-profile-button:hover {
+    background: #1e293b;
+}
+
+.dark-mode .admin-profile-button .admin-info h4 {
+    color: #f1f5f9;
+}
+
+.dark-mode .admin-profile-button .admin-info span {
+    color: #94a3b8;
+}
+
+.dark-mode .admin-profile-button > svg {
+    color: #94a3b8;
+}
+
+.dark-mode .admin-profile-button:focus {
+    outline: none;
+}
+
+.dark-mode .admin-profile-button:focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+}
+
+.logo-icon,
+.login-logo {
+    background: transparent;
+    padding: 0;
+}
+
+.logo-icon img,
+.login-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* =====================================
+   STUDENTHUB ANALYTICS DASHBOARD
+===================================== */
+
+.analytics-section {
+    margin-bottom: 28px;
+}
+
+.analytics-heading {
+    margin-bottom: 18px;
+}
+
+.analytics-heading h2 {
+    margin: 0 0 6px;
+    color: #1e293b;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.analytics-heading p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+/* Analytics Grid */
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* Chart Card */
+
+.analytics-card {
+    min-width: 0;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+}
+
+.analytics-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.analytics-card-header h3 {
+    margin: 0 0 6px;
+    color: #1e293b;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.analytics-card-header p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/* Chart Empty / Loading State */
+
+.chart-empty {
+    height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+/* KPI Grid - Five Cards */
+
+.stats-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+/* Responsive Layout */
+
+@media (max-width: 1200px) {
+    .stats-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 550px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .analytics-card {
+        padding: 15px;
+    }
+}
+
+/* DARK MODE */
+
+.dark-mode .analytics-heading h2 {
+    color: #f1f5f9;
+}
+
+.dark-mode .analytics-card {
+    background: #1e293b;
+    border-color: #334155;
+    box-shadow: none;
+}
+
+.dark-mode .analytics-card-header h3 {
+    color: #f1f5f9;
+}
+
+.dark-mode .analytics-card-header p,
+.dark-mode .chart-empty {
+    color: #94a3b8;
+}
+
+/* =====================================
+   RESPONSIVE DASHBOARD KPI CARDS
+===================================== */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 210px), 1fr)
+    );
+    gap: 16px;
+    align-items: stretch;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    min-width: 0;
+    min-height: 120px;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-sizing: border-box;
+}
+
+.stat-card-content {
+    min-width: 0;
+    flex: 1;
+}
+
+.stat-card-content p {
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+
+.stat-card-content h2 {
+    font-size: clamp(20px, 1.6vw, 27px);
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+.stat-card-content span {
+    display: block;
+    margin-top: 6px;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.stat-card-icon {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* =====================================
+   RESPONSIVE ANALYTICS CHARTS
+===================================== */
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 400px), 1fr)
+    );
+    gap: 18px;
+}
+
+.analytics-card {
+    min-width: 0;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.analytics-card-header {
+    min-width: 0;
+}
+
+.analytics-card-header h3 {
+    line-height: 1.4;
+}
+
+/* =====================================
+   DASHBOARD SECTION SPACING
+===================================== */
+
+.analytics-section {
+    margin-top: 26px;
+    margin-bottom: 28px;
+}
+
+.analytics-heading {
+    margin-bottom: 18px;
+}
+
+.students-section {
+    min-width: 0;
+}
+
+/* =====================================
+   SMALLER SCREENS
+===================================== */
+
+@media (max-width: 768px) {
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .analytics-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .stat-card {
+        padding: 14px;
+        min-height: 110px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .stats-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .stat-card {
+        min-height: 100px;
+    }
+
+    .analytics-card {
+        padding: 14px;
+    }
+
+    .analytics-section {
+        margin-top: 20px;
+    }
+
+}
+
+/* =====================================
+   DARK MODE
+===================================== */
+
+.dark-mode .stat-card {
+    min-width: 0;
+}
+
+.dark-mode .analytics-card {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+/* FIX DASHBOARD KPI TEXT */
+
+.stat-card-content {
+    min-width: 0;
+    flex: 1;
+}
+
+.stat-card-content h2 {
+    font-size: clamp(18px, 1.25vw, 23px);
+    line-height: 1.3;
+
+    white-space: normal;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+}
+
+/* Keep KPI icons properly aligned */
+
+.stat-card-icon {
+    flex-shrink: 0;
+}
+
+/* ANALYTICS CARD POLISH */
+
+.analytics-card {
+    min-width: 0;
+    padding: 20px;
+    overflow: hidden;
+}
+
+.analytics-card-header {
+    margin-bottom: 12px;
+}
+
+.analytics-card-header h3 {
+    font-size: 15px;
+    line-height: 1.4;
+}
